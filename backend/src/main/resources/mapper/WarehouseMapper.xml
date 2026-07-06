@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kebi.supermarket.mapper.WarehouseMapper">
+    <resultMap id="WarehouseResultMap" type="com.kebi.supermarket.entity.Warehouse">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="address" column="address"/>
+        <result property="managerId" column="manager_id"/>
+        <result property="capacity" column="capacity"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+    
+    <select id="selectById" resultMap="WarehouseResultMap">
+        SELECT * FROM warehouses WHERE id = #{id}
+    </select>
+    
+    <select id="selectByName" resultMap="WarehouseResultMap">
+        SELECT * FROM warehouses WHERE name = #{name}
+    </select>
+    
+    <select id="selectAll" resultMap="WarehouseResultMap">
+        SELECT * FROM warehouses
+    </select>
+    
+    <insert id="insert" parameterType="com.kebi.supermarket.entity.Warehouse">
+        INSERT INTO warehouses(name, address, manager_id, capacity, status)
+        VALUES(#{name}, #{address}, #{managerId}, #{capacity}, #{status})
+    </insert>
+    
+    <update id="update" parameterType="com.kebi.supermarket.entity.Warehouse">
+        UPDATE warehouses SET
+        name = #{name},
+        address = #{address},
+        manager_id = #{managerId},
+        capacity = #{capacity},
+        status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete">
+        DELETE FROM warehouses WHERE id = #{id}
+    </delete>
+    
+    <select id="selectActive" resultMap="WarehouseResultMap">
+        SELECT * FROM warehouses WHERE status = 'ACTIVE'
+    </select>
+</mapper>

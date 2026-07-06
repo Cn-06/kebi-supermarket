@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kebi.supermarket.mapper.PurchaseOrderItemMapper">
+    <resultMap id="PurchaseOrderItemResultMap" type="com.kebi.supermarket.entity.PurchaseOrderItem">
+        <id property="id" column="id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="unitPrice" column="unit_price"/>
+        <result property="amount" column="amount"/>
+        <result property="receivedQuantity" column="received_quantity"/>
+    </resultMap>
+    
+    <select id="selectById" resultMap="PurchaseOrderItemResultMap">
+        SELECT * FROM purchase_order_items WHERE id = #{id}
+    </select>
+    
+    <select id="selectByOrderId" resultMap="PurchaseOrderItemResultMap">
+        SELECT * FROM purchase_order_items WHERE order_id = #{orderId}
+    </select>
+    
+    <insert id="insert" parameterType="com.kebi.supermarket.entity.PurchaseOrderItem">
+        INSERT INTO purchase_order_items(order_id, product_id, quantity, unit_price, amount, received_quantity)
+        VALUES(#{orderId}, #{productId}, #{quantity}, #{unitPrice}, #{amount}, #{receivedQuantity})
+    </insert>
+    
+    <update id="update" parameterType="com.kebi.supermarket.entity.PurchaseOrderItem">
+        UPDATE purchase_order_items SET
+        order_id = #{orderId},
+        product_id = #{productId},
+        quantity = #{quantity},
+        unit_price = #{unitPrice},
+        amount = #{amount},
+        received_quantity = #{receivedQuantity}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete">
+        DELETE FROM purchase_order_items WHERE id = #{id}
+    </delete>
+    
+    <delete id="deleteByOrderId">
+        DELETE FROM purchase_order_items WHERE order_id = #{orderId}
+    </delete>
+</mapper>

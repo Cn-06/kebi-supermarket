@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kebi.supermarket.mapper.MemberMapper">
+    <resultMap id="MemberResultMap" type="com.kebi.supermarket.entity.Member">
+        <id property="id" column="id"/>
+        <result property="cardNo" column="card_no"/>
+        <result property="name" column="name"/>
+        <result property="phone" column="phone"/>
+        <result property="password" column="password"/>
+        <result property="email" column="email"/>
+        <result property="birthday" column="birthday"/>
+        <result property="points" column="points"/>
+        <result property="level" column="level"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+    
+    <select id="selectById" resultMap="MemberResultMap">
+        SELECT * FROM members WHERE id = #{id}
+    </select>
+    
+    <select id="selectByCardNo" resultMap="MemberResultMap">
+        SELECT * FROM members WHERE card_no = #{cardNo}
+    </select>
+    
+    <select id="selectByPhone" resultMap="MemberResultMap">
+        SELECT * FROM members WHERE phone = #{phone}
+    </select>
+    
+    <select id="selectAll" resultMap="MemberResultMap">
+        SELECT * FROM members
+    </select>
+    
+    <select id="selectByLevel" resultMap="MemberResultMap">
+        SELECT * FROM members WHERE level = #{level}
+    </select>
+    
+    <insert id="insert" parameterType="com.kebi.supermarket.entity.Member">
+        INSERT INTO members(card_no, name, phone, email, birthday, points, level, status)
+        VALUES(#{cardNo}, #{name}, #{phone}, #{email}, #{birthday}, #{points}, #{level}, #{status})
+    </insert>
+    
+    <update id="update" parameterType="com.kebi.supermarket.entity.Member">
+        UPDATE members SET
+        card_no = #{cardNo},
+        name = #{name},
+        phone = #{phone},
+        email = #{email},
+        birthday = #{birthday},
+        points = #{points},
+        level = #{level},
+        status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete">
+        DELETE FROM members WHERE id = #{id}
+    </delete>
+    
+    <update id="updatePoints">
+        UPDATE members SET points = #{points} WHERE id = #{id}
+    </update>
+    
+    <update id="updatePassword">
+        UPDATE members SET password = #{password} WHERE id = #{id}
+    </update>
+    
+    <select id="getLevelDistribution" resultType="java.util.Map">
+        SELECT level, COUNT(*) as count FROM members GROUP BY level
+    </select>
+</mapper>

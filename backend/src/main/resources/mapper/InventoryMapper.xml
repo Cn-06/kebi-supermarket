@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kebi.supermarket.mapper.InventoryMapper">
+    <resultMap id="InventoryResultMap" type="com.kebi.supermarket.entity.Inventory">
+        <id property="id" column="id"/>
+        <result property="productId" column="product_id"/>
+        <result property="warehouseId" column="warehouse_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="minStock" column="min_stock"/>
+        <result property="maxStock" column="max_stock"/>
+        <result property="lastUpdated" column="last_updated"/>
+        <result property="productName" column="product_name"/>
+        <result property="warehouseName" column="warehouse_name"/>
+        <result property="unit" column="unit"/>
+    </resultMap>
+    
+    <select id="selectById" resultMap="InventoryResultMap">
+        SELECT * FROM inventory WHERE id = #{id}
+    </select>
+    
+    <select id="selectByProductAndWarehouse" resultMap="InventoryResultMap">
+        SELECT * FROM inventory WHERE product_id = #{productId} AND warehouse_id = #{warehouseId}
+    </select>
+    
+    <select id="selectAll" resultMap="InventoryResultMap">
+        SELECT i.*, p.name as product_name, p.unit, w.name as warehouse_name
+        FROM inventory i
+        LEFT JOIN products p ON i.product_id = p.id
+        LEFT JOIN warehouses w ON i.warehouse_id = w.id
+        ORDER BY i.id
+    </select>
+    
+    <select id="selectByProductId" resultMap="InventoryResultMap">
+        SELECT * FROM inventory WHERE product_id = #{productId}
+    </select>
+    
+    <select id="selectByWarehouseId" resultMap="InventoryResultMap">
+        SELECT * FROM inventory WHERE warehouse_id = #{warehouseId}
+    </select>
+    
+    <select id="selectLowStock" resultMap="InventoryResultMap">
+        SELECT * FROM inventory WHERE quantity &lt; min_stock
+    </select>
+    
+    <insert id="insert" parameterType="com.kebi.supermarket.entity.Inventory">
+        INSERT INTO inventory(product_id, warehouse_id, quantity, min_stock, max_stock)
+        VALUES(#{productId}, #{warehouseId}, #{quantity}, #{minStock}, #{maxStock})
+    </insert>
+    
+    <update id="update" parameterType="com.kebi.supermarket.entity.Inventory">
+        UPDATE inventory SET
+        product_id = #{productId},
+        warehouse_id = #{warehouseId},
+        quantity = #{quantity},
+        min_stock = #{minStock},
+        max_stock = #{maxStock}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete">
+        DELETE FROM inventory WHERE id = #{id}
+    </delete>
+    
+    <update id="updateQuantity">
+        UPDATE inventory SET quantity = #{quantity} WHERE id = #{id}
+    </update>
+</mapper>

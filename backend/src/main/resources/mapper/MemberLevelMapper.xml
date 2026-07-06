@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kebi.supermarket.mapper.MemberLevelMapper">
+    <resultMap id="memberLevelMap" type="com.kebi.supermarket.entity.MemberLevel">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="code" column="code"/>
+        <result property="minPoints" column="min_points"/>
+        <result property="maxPoints" column="max_points"/>
+        <result property="discount" column="discount"/>
+        <result property="giftPoints" column="gift_points"/>
+        <result property="privileges" column="privileges"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="memberLevelMap">
+        SELECT * FROM member_levels ORDER BY sort_order ASC
+    </select>
+
+    <select id="findById" resultMap="memberLevelMap">
+        SELECT * FROM member_levels WHERE id = #{id}
+    </select>
+
+    <select id="findByCode" resultMap="memberLevelMap">
+        SELECT * FROM member_levels WHERE code = #{code}
+    </select>
+
+    <select id="findByPoints" resultMap="memberLevelMap">
+        SELECT * FROM member_levels WHERE min_points &lt;= #{points} AND (max_points &gt;= #{points} OR max_points IS NULL) ORDER BY sort_order DESC LIMIT 1
+    </select>
+
+    <select id="findByStatus" resultMap="memberLevelMap">
+        SELECT * FROM member_levels WHERE status = #{status} ORDER BY sort_order ASC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO member_levels(name, code, min_points, max_points, discount, gift_points, privileges, sort_order, status, created_at, updated_at)
+        VALUES(#{name}, #{code}, #{minPoints}, #{maxPoints}, #{discount}, #{giftPoints}, #{privileges}, #{sortOrder}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update">
+        UPDATE member_levels SET name=#{name}, code=#{code}, min_points=#{minPoints}, max_points=#{maxPoints}, discount=#{discount}, gift_points=#{giftPoints}, privileges=#{privileges}, sort_order=#{sortOrder}, status=#{status}, updated_at=#{updatedAt} WHERE id=#{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM member_levels WHERE id=#{id}
+    </delete>
+</mapper>

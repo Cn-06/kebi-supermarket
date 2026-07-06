@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kebi.supermarket.mapper.MemberConsumeRecordMapper">
+    <resultMap id="recordMap" type="com.kebi.supermarket.entity.MemberConsumeRecord">
+        <id property="id" column="id"/>
+        <result property="memberId" column="member_id"/>
+        <result property="memberName" column="member_name"/>
+        <result property="orderNo" column="order_no"/>
+        <result property="amount" column="amount"/>
+        <result property="pointsEarned" column="points_earned"/>
+        <result property="pointsUsed" column="points_used"/>
+        <result property="actualPay" column="actual_pay"/>
+        <result property="paymentMethod" column="payment_method"/>
+        <result property="goodsCategory" column="goods_category"/>
+        <result property="tags" column="tags"/>
+        <result property="consumeTime" column="consume_time"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="recordMap">
+        SELECT * FROM member_consume_records ORDER BY consume_time DESC
+    </select>
+
+    <select id="findById" resultMap="recordMap">
+        SELECT * FROM member_consume_records WHERE id = #{id}
+    </select>
+
+    <select id="findByMemberId" resultMap="recordMap">
+        SELECT * FROM member_consume_records WHERE member_id = #{memberId} ORDER BY consume_time DESC
+    </select>
+
+    <select id="findByTimeRange" resultMap="recordMap">
+        SELECT * FROM member_consume_records WHERE consume_time BETWEEN #{startTime} AND #{endTime} ORDER BY consume_time DESC
+    </select>
+
+    <select id="sumAmountByMemberId" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM member_consume_records WHERE member_id = #{memberId}
+    </select>
+
+    <select id="sumAmountByTimeRange" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM member_consume_records WHERE consume_time BETWEEN #{startTime} AND #{endTime}
+    </select>
+
+    <select id="getConsumeStatisticsByCategory" resultType="map">
+        SELECT goods_category as category, COUNT(*) as count, SUM(amount) as total_amount FROM member_consume_records WHERE consume_time BETWEEN #{startTime} AND #{endTime} GROUP BY goods_category ORDER BY total_amount DESC
+    </select>
+
+    <select id="getTopConsumers" resultType="map">
+        SELECT member_id, member_name, SUM(amount) as total_consume, COUNT(*) as consume_count FROM member_consume_records WHERE consume_time BETWEEN #{startTime} AND #{endTime} GROUP BY member_id, member_name ORDER BY total_consume DESC LIMIT 10
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO member_consume_records(member_id, member_name, order_no, amount, points_earned, points_used, actual_pay, payment_method, goods_category, tags, consume_time, created_at)
+        VALUES(#{memberId}, #{memberName}, #{orderNo}, #{amount}, #{pointsEarned}, #{pointsUsed}, #{actualPay}, #{paymentMethod}, #{goodsCategory}, #{tags}, #{consumeTime}, #{createdAt})
+    </insert>
+
+    <update id="update">
+        UPDATE member_consume_records SET amount=#{amount}, points_earned=#{pointsEarned}, points_used=#{pointsUsed}, actual_pay=#{actualPay}, payment_method=#{paymentMethod}, goods_category=#{goodsCategory}, tags=#{tags} WHERE id=#{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM member_consume_records WHERE id=#{id}
+    </delete>
+</mapper>

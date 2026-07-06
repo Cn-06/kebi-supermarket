@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS operation_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    operation_type VARCHAR(50) NOT NULL COMMENT '操作类型: CREATE, UPDATE, DELETE, QUERY, OTHER',
+    module VARCHAR(50) NOT NULL COMMENT '操作模块',
+    description VARCHAR(200) COMMENT '操作描述',
+    operator_id BIGINT NOT NULL COMMENT '操作人ID',
+    operator_name VARCHAR(100) NOT NULL COMMENT '操作人姓名',
+    operator_role VARCHAR(50) COMMENT '操作人角色',
+    ip_address VARCHAR(50) COMMENT 'IP地址',
+    request_url VARCHAR(255) COMMENT '请求URL',
+    request_method VARCHAR(10) COMMENT '请求方法',
+    request_params TEXT COMMENT '请求参数',
+    response_data TEXT COMMENT '响应数据',
+    status_code INT COMMENT '状态码',
+    execution_time BIGINT COMMENT '执行时间(毫秒)',
+    create_time DATETIME NOT NULL COMMENT '创建时间',
+    INDEX idx_operator_id (operator_id),
+    INDEX idx_module (module),
+    INDEX idx_create_time (create_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='操作日志表';
